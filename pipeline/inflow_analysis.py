@@ -52,11 +52,11 @@ t.index.name = "자치구"
 t.to_csv(OUT / "18_구별_외부유입.csv", encoding="utf-8-sig")
 print(t.to_string())
 
-# 후보 동에 소속 구 지표 붙이기 (A·B 사분면 결과 기준)
+# 트램 후보 29곳에 소속 구 지표 붙이기 (A·B 핵심 여부와 함께)
 q = pd.read_csv(OUT / "17_시나리오별_사분면.csv", encoding="utf-8-sig")
 c = q.merge(t[["인구1명당_주간외부유입", "외부유입_비율(%)", "2019대비_증감(%)"]],
             left_on="자치구", right_index=True)
-c = c[["자치구", "행정동", "기존_시나리오", "A_사분면", "B_사분면", "인구1명당_주간외부유입",
+c = c[["자치구", "행정동", "A_사분면", "B_사분면", "인구1명당_주간외부유입",
        "외부유입_비율(%)", "2019대비_증감(%)"]].sort_values(["인구1명당_주간외부유입", "행정동"], ascending=[False, True])
 c.to_csv(OUT / "18_후보_외부유입.csv", index=False, encoding="utf-8-sig")
 for s in ("A", "B"):

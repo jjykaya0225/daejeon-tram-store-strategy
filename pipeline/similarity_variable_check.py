@@ -1,5 +1,6 @@
 """
 유사도 변수 민감도 확인 (보조): 6개(본 결과) vs 7개 vs 8개(군집분석과 같은 변수)
+대상: 트램 후보 29곳, 핵심 기준은 최종발표와 같음 (A: 4정거장 이하 + 유사도, B: 2.587km 이상 + 인구 + 유사도)
 실행:  python pipeline/similarity_variable_check.py   (similarity_scoring.py, scenario_quadrant.py 먼저)
 결과:  분석결과/19_유사도_변수비교.csv
 """
@@ -29,6 +30,7 @@ q = pd.read_csv(OUT / "17_시나리오별_사분면.csv", encoding="utf-8-sig")
 pb = base[(base["트램유무"] == 1) & (base["성심당유무"] == 0)]; pool = pb["행정동"]
 condA = q.set_index("행정동")["기존점정거장수"] <= pb["기존점정거장수"].median()      # 4
 condB = q.set_index("행정동")["기존점거리_km"] >= pb["기존점거리_km"].median()        # 2.587 (반올림 2.59)
+popB = q.set_index("행정동")["인구수"] >= pb["인구수"].median()                       # 15,519 (최종발표 B 인구 기준)
 res = q[["자치구", "행정동"]].set_index("행정동")
 core = {}
 for k, cols in SETS.items():
@@ -36,8 +38,8 @@ for k, cols in SETS.items():
     res[f"점수_{k}"] = s[res.index]
     res[f"순위_{k}"] = res[f"점수_{k}"].rank(ascending=False, method="min").astype(int)
     hi = res[f"점수_{k}"] >= med
-    res[f"A_{k}"] = np.where(condA & hi, "핵심", ""); res[f"B_{k}"] = np.where(condB & hi, "핵심", "")
-    core[k] = (set(res.index[condA & hi]), set(res.index[condB & hi]), med)
+    res[f"A_{k}"] = np.where(condA & hi, "핵심", ""); res[f"B_{k}"] = np.where(condB & popB & hi, "핵심", "")
+    core[k] = (set(res.index[condA & hi]), set(res.index[condB & popB & hi]), med)
 res.sort_values("점수_6개", ascending=False).to_csv(OUT / "19_유사도_변수비교.csv", encoding="utf-8-sig")
 
 A6, B6, _ = core["6개"]
@@ -46,4 +48,4 @@ for k in SETS:
     rho = spearmanr(res["점수_6개"], res[f"점수_{k}"])[0]
     print(f"[{k}] 중앙값 {med:.1f}  순위상관 {rho:.2f}  A핵심 {len(A)} (+{sorted(A-A6)} -{sorted(A6-A)})  B핵심 {len(B)} (+{sorted(B-B6)} -{sorted(B6-B)})")
 print(res.sort_values("점수_6개", ascending=False)[[c for c in res if c.startswith("순위")]].head(12).to_string())
-print("A1:", {k: res[condA][f"점수_{k}"].idxmax() for k in SETS}, "B1:", {k: res[condB][f"점수_{k}"].idxmax() for k in SETS})
+print("A1:", {k: res[condA][f"점수_{k}"].idxmax() for k in SETS}, "B1(인구 순):", {k: q.set_index("행정동").loc[list(core[k][1]), "인구수"].idxmax() for k in SETS})
