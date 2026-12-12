@@ -158,8 +158,21 @@
 ## 7. 실행 방법
 
 ```bash
-pip install pandas numpy scikit-learn scipy matplotlib shapely openpyxl
+pip install pandas numpy scikit-learn scipy matplotlib shapely openpyxl tabulate
 ```
+
+| 라이브러리 | 쓴 곳 |
+|---|---|
+| pandas | 데이터 읽기·병합·집계, 결과 CSV 저장 |
+| NumPy | 수치 계산, 유사도의 유클리드 거리 (`np.linalg.norm`) |
+| scikit-learn | 표준화(`StandardScaler`), K-means 군집, 실루엣·Calinski-Harabasz 점수, PCA 시각화, 군집 일치도(ARI) |
+| SciPy | Ward 계층적 군집과 덴드로그램(`linkage`, `dendrogram`, `fcluster`), 순위 상관(`spearmanr`) |
+| Matplotlib | 모든 그림 |
+| Shapely | 정거장·점포 좌표가 속한 행정동 찾기, 정거장 500m 역세권 계산 |
+| openpyxl | 외부 유입 원자료(xlsx) 읽기, 시나리오별 후보 엑셀 저장 |
+| tabulate | 분석 로그(`report.md`)에 표 쓰기 (pandas `to_markdown`) |
+
+유사도 점수는 SciPy를 쓰지 않고 scikit-learn으로 표준화한 뒤 NumPy로 거리를 직접 계산했습니다.
 
 1. **상가 정보 원자료 내려받기:** 공공데이터포털에서 「소상공인시장진흥공단_상가(상권)정보」(2026.06 기준)를 받아 `소상공인시장진흥공단_상가(상권)정보_20260630.zip` 이름으로 저장소 최상위에 둡니다. 용량(약 350MB)이 GitHub 제한을 넘어 저장소에는 넣지 않았습니다.
 2. 순서대로 실행합니다.
