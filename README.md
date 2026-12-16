@@ -39,11 +39,14 @@
 | 상가(상권) 정보 | 소상공인시장진흥공단 | 2026.06 (8만 건) | 점포·음식점·카페·제과점 밀도, 성심당 위치 |
 | 음식점 인허가 | 행정안전부 지방행정 인허가 데이터 (일반·휴게음식점) | 영업 중 업소 | 평균 업력 (인허가일부터 영업 기간) |
 | 지하철 시간대별 승하차 | 대전교통공사 | 2026.01~08 | 일평균 승하차량, 평일/주말 비교 |
-| 트램 정거장 좌표 | 대전시 「도시철도 2호선 정거장 상세 위치」 자료를 보고 팀이 지도에서 직접 입력 | 개통 전 계획 위치 | 정거장 수, 기존점까지 정거장 수 |
+| 트램 정거장 좌표 | [OpenStreetMap](https://www.openstreetmap.org/copyright) (공사 중 정거장, 상·하행 평균). 대전시 「도시철도 2호선 정거장 상세 위치」 자료로 확인 | 2026.10 수집, 개통 전 위치 | 정거장 수, 기존점까지 정거장 수·거리, 역세권 인구 |
+| 지하철역 좌표 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | 2026.10 수집 | 역별 승하차량을 행정동에 연결 |
 | 행정동 경계 (GeoJSON) | 통계청 SGIS 행정동 경계 기반 [vuski/admdongkor](https://github.com/vuski/admdongkor) ver20260701에서 대전 82개 동 추출 | 2026.07 | 좌표를 동에 매칭, 역세권 인구 |
 | 외부지역 유입 | 국가데이터처 통신 모바일 인구이동 통계 (SK텔레콤 기반, 구 단위) | 2019.01~2026.11 (주 단위) | 구별 외부 유입 규모·추세 |
 
 > **행정동 경계 출처 표시:** 원자료는 통계청 통계지리정보서비스(SGIS) 행정동 경계([공공누리 제1유형](https://www.kogl.or.kr/info/licenseType1.do))이고, 경계 보정과 행정동 변경 이력 반영은 [vuski/admdongkor](https://github.com/vuski/admdongkor)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))의 작업입니다. 이 저장소의 `대전_행정동_경계.geojson`은 그 파일에서 대전광역시 82개 행정동만 추출하고, 속성을 `adm_cd2`, `sggnm`, `행정동`(원본 `adm_nm`의 동 이름)으로 줄인 것입니다. 대전 구간은 ver20260401·ver20260701·ver20261001이 모두 같습니다.
+
+> **정거장·역 좌표 출처 표시:** © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
 발표자료의 "데이터 6종"은 상가 정보와 음식점 인허가를 상권 데이터 하나로 묶어 센 것입니다.
 
